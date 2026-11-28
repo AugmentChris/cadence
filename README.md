@@ -11,6 +11,12 @@
 
 Installable on desktop and Android. Works offline after the first visit.
 
+<p align="center">
+  <img src="docs/demo.gif" width="480" alt="A Laundry chain running in Cadence: Wash, a wrap-up buffer, Transfer, another buffer, and Dry advance automatically until the chain completes">
+  <br>
+  <sub>A 110-minute <i>Laundry</i> chain, sped up: stages and wrap-up buffers advance on their own.</sub>
+</p>
+
 ---
 
 ## Why I built it
@@ -25,6 +31,18 @@ Pomodoro timers assume every task is a 25-minute block. Real routines aren't: la
 - **Ambient soundscapes** — rain, brown noise, and ocean waves **synthesized live with the Web Audio API**. No audio files, no streaming.
 - **Backup & restore** — export or import everything as JSON, so clearing the browser doesn't wipe your history.
 - **Settings & transparency** — mute the chime, toggle notifications, see exactly what's stored on the device, and clear it.
+
+### Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshot-routines.png" width="240" alt="Home screen with saved chains and a grid of preset daily routines"><br><sub>Saved chains + preset routines</sub></td>
+    <td align="center"><img src="docs/screenshot-chain-editor.png" width="240" alt="Chain editor with Wash, Transfer and Dry stages and the Smart Buffer toggle enabled"><br><sub>Chain editor with Smart Buffer</sub></td>
+    <td align="center"><img src="docs/screenshot-focus-session.png" width="240" alt="Focus Room mid-session with an intention, a progress ring, a 23-day streak and a 12-week heatmap"><br><sub>Focus Room: streak + heatmap</sub></td>
+  </tr>
+</table>
+
+<sub>Captured with demo data via <a href="scripts/readme-media">a Playwright script</a>, so the images can be regenerated whenever the UI changes.</sub>
 
 ## Engineering decisions
 
