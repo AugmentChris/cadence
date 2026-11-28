@@ -30,9 +30,34 @@ test('loadChains survives corrupt JSON', () => {
 });
 
 test('saveChains round-trips through loadChains', () => {
-  const chains = [{ name: 'Morning', stages: [{ label: 'Stretch', minutes: 10 }] }];
+  const chains = [{ name: 'Morning', stages: [{ label: 'Stretch', minutes: 10, color: '#9CAF88' }] }];
   saveChains(chains);
   assert.deepEqual(loadChains(), chains);
+});
+
+test('loadChains gives stages without a color a palette color', () => {
+  saveChains([{ name: 'Laundry', stages: [{ label: 'Wash', minutes: 35 }, { label: 'Dry', minutes: 60 }] }]);
+  const colors = loadChains()[0].stages.map(s => s.color);
+  assert.equal(colors.length, 2);
+  for (const c of colors) assert.match(c, /^#[0-9a-f]{6}$/i);
+  assert.notEqual(colors[0], colors[1]);
+});
+
+test('loadChains replaces non-hex stage colors (attribute injection)', () => {
+  saveChains([{ name: 'X', stages: [
+    { label: 'a', minutes: 5, color: '"><img src=x onerror=alert(1)>' },
+    { label: 'b', minutes: 5, color: 'red' },
+    { label: 'c', minutes: 5, color: '#C17A5A' },
+  ] }]);
+  const colors = loadChains()[0].stages.map(s => s.color);
+  for (const c of colors) assert.match(c, /^#[0-9a-f]{6}$/i);
+  assert.equal(colors[2], '#C17A5A');
+});
+
+test('importAllData normalizes stage colors too', () => {
+  const res = importAllData({ chains: [{ name: 'Imported', stages: [{ label: 'One', minutes: 5, color: 'url(javascript:x)' }] }] });
+  assert.equal(res.ok, true);
+  assert.match(loadChains()[0].stages[0].color, /^#[0-9a-f]{6}$/i);
 });
 
 test('recordFocusSession increments today', () => {

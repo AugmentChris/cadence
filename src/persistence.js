@@ -1,4 +1,6 @@
 // ── Persistence (LocalStorage) ──
+import { SC } from './tokens.js';
+
 const LS_CHAINS = 'cft:chains';
 const LS_HISTORY = 'cft:focusHistory';
 const LS_LOG = 'cft:focusLog';
@@ -22,10 +24,26 @@ function isValidChain(c) {
     c.stages.every(s => s && typeof s.label === 'string' && typeof s.minutes === 'number' && s.minutes > 0);
 }
 
+// Stage colors are interpolated into SVG/style attributes, so only plain hex
+// values are trusted. A missing or anything-else color (older data, a
+// hand-edited backup) falls back to the palette — otherwise the progress
+// ring renders with no stroke at all.
+const HEX_COLOR = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+
+function normalizeChain(c) {
+  return {
+    ...c,
+    stages: c.stages.map((s, i) => ({
+      ...s,
+      color: typeof s.color === 'string' && HEX_COLOR.test(s.color) ? s.color : SC[i % SC.length],
+    })),
+  };
+}
+
 export function loadChains() {
   try {
     const parsed = JSON.parse(localStorage.getItem(LS_CHAINS));
-    return Array.isArray(parsed) ? parsed.filter(isValidChain).slice(0, 8) : [];
+    return Array.isArray(parsed) ? parsed.filter(isValidChain).slice(0, 8).map(normalizeChain) : [];
   } catch(e) { return []; }
 }
 
@@ -125,7 +143,7 @@ export function exportAllData() {
 // hand-edit or share it.
 export function importAllData(data) {
   if (!data || typeof data !== 'object') return { ok: false, error: "That file isn't a valid Cadence backup." };
-  const chains = Array.isArray(data.chains) ? data.chains.filter(isValidChain).slice(0, 8) : [];
+  const chains = Array.isArray(data.chains) ? data.chains.filter(isValidChain).slice(0, 8).map(normalizeChain) : [];
   const focusHistory = data.focusHistory && typeof data.focusHistory === 'object' && !Array.isArray(data.focusHistory)
     ? data.focusHistory : {};
   const focusLog = Array.isArray(data.focusLog) ? data.focusLog.filter(isValidLogEntry).slice(0, MAX_LOG_ENTRIES) : [];
