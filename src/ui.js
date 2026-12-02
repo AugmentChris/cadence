@@ -9,7 +9,7 @@ export function circularProgressHTML(circleId, progress, color, size, stroke, in
   const off = circ * (1 - Math.min(1, Math.max(0, progress)));
   return `<div style="position:relative;width:${size}px;height:${size}px">
     <svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
-      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="${stroke}"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${V.ov3}" stroke-width="${stroke}"/>
       <circle id="${circleId}" cx="${size/2}" cy="${size/2}" r="${r}" fill="none"
         stroke="${color}" stroke-width="${stroke}"
         stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round"
@@ -38,7 +38,7 @@ export function stageBarsHTML(stages, currentIdx, progress) {
   return `<div style="display:flex;gap:2px;width:100%;max-width:440px">
     ${stages.map((s,i) => `
       <div style="flex:${Math.max(s.minutes,2)};display:flex;flex-direction:column;gap:5px">
-        <div style="height:${s.isBuffer?2:3}px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,0.05)">
+        <div style="height:${s.isBuffer?2:3}px;border-radius:2px;overflow:hidden;background:${V.ov3}">
           <div id="sbfill-${i}" style="height:100%;border-radius:2px;background:${s.color};
             width:${i<currentIdx?'100%':i===currentIdx?Math.max(0,progress)*100+'%':'0%'};
             transition:width 0.5s cubic-bezier(0.4,0,0.2,1);
@@ -78,7 +78,7 @@ export function playLogoStartAnimation() {
 export function roundBtnHTML(id, icon, variant, label, size) {
   size = size || 52;
   const bg = variant==='danger' ? V.red : V.accent;
-  const fg = variant==='danger' ? '#fff' : V.bg;
+  const fg = variant==='danger' ? '#fff' : V.onAccent;
   const shadow = variant==='danger' ? 'none' : `0 4px 20px ${V.accentG}`;
   return `<button id="${id}" aria-label="${escAttr(label)}" style="width:${size}px;height:${size}px;border-radius:50%;border:none;background:${bg};color:${fg};cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;box-shadow:${shadow}">${icon}</button>`;
 }

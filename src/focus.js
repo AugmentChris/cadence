@@ -1,4 +1,4 @@
-import { V } from './tokens.js';
+import { V, tint } from './tokens.js';
 import { I } from './icons.js';
 import { fmt, escHtml, escAttr } from './utils.js';
 import {
@@ -58,7 +58,7 @@ function focusInnerHTML() {
 function soundscapeInnerHTML() {
   return `
     <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
-      <button id="sc-play" aria-label="${isPlaying()?'Pause':'Play'} soundscape" style="width:32px;height:32px;border-radius:50%;border:1.5px solid ${V.teal};background:${isPlaying()?`${V.teal}18`:'transparent'};color:${V.teal};cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">${isPlaying()?I.pause:I.play}</button>
+      <button id="sc-play" aria-label="${isPlaying()?'Pause':'Play'} soundscape" style="width:32px;height:32px;border-radius:50%;border:1.5px solid ${V.teal};background:${isPlaying()?tint(V.teal,9):'transparent'};color:${V.teal};cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">${isPlaying()?I.pause:I.play}</button>
       <button id="sc-next" aria-label="Next sound" style="width:26px;height:26px;border-radius:50%;border:1.5px solid ${V.border};background:transparent;color:${V.textM};cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">${I.next}</button>
       <div style="font-size:12px;color:${V.textM};font-family:${V.sans}">Ambient &middot; <span style="color:${V.text}">${currentTrackLabel()}</span></div>
       <input id="sc-volume" type="range" min="0" max="100" value="${Math.round(getVolume()*100)}" aria-label="Soundscape volume" style="width:70px;accent-color:${V.teal}">
@@ -92,7 +92,7 @@ function heatmapHTML(history) {
       cellDate.setDate(start.getDate() + w*7 + d);
       const count = history[dateKey(cellDate)] || 0;
       const future = cellDate > today;
-      const bg = future ? 'transparent' : count === 0 ? 'rgba(255,255,255,0.05)' : count === 1 ? `${V.teal}40` : count === 2 ? `${V.teal}80` : V.teal;
+      const bg = future ? 'transparent' : count === 0 ? V.ov3 : count === 1 ? tint(V.teal,25) : count === 2 ? tint(V.teal,50) : V.teal;
       const title = future ? '' : `${dateKey(cellDate)}: ${count} session${count===1?'':'s'}`;
       cells.push(`<div title="${escAttr(title)}" style="width:9px;height:9px;border-radius:2px;background:${bg}"></div>`);
     }
@@ -138,7 +138,7 @@ function reflectionPromptHTML() {
       style="width:100%;background:${V.surface};border:1px solid ${V.border};border-radius:10px;padding:10px 14px;color:${V.text};font-size:13px;font-family:${V.sans};resize:none;box-sizing:border-box"></textarea>
     <div style="display:flex;gap:10px;justify-content:center">
       <button id="reflection-skip" style="padding:8px 18px;border-radius:10px;border:1.5px solid ${V.border};background:transparent;color:${V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500">Skip</button>
-      <button id="reflection-save" style="padding:8px 18px;border-radius:10px;border:none;background:${V.accent};color:${V.bg};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:600">Save</button>
+      <button id="reflection-save" style="padding:8px 18px;border-radius:10px;border:none;background:${V.accent};color:${V.onAccent};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:600">Save</button>
     </div>
   </div>`;
 }
@@ -169,8 +169,8 @@ function focusRoomHTML() {
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
-          ${durs.map(d => `<button class="dur-pill" data-dur="${d}" style="padding:7px 16px;border-radius:20px;border:${FS.dur===d&&!FS.showCustom?`1.5px solid ${V.teal}`:`1.5px solid ${V.border}`};background:${FS.dur===d&&!FS.showCustom?`${V.teal}18`:'rgba(255,255,255,0.02)'};color:${FS.dur===d&&!FS.showCustom?V.teal:V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;white-space:nowrap">${d}m</button>`).join('')}
-          <button id="custom-dur-btn" style="padding:7px 16px;border-radius:20px;border:${isCustom?`1.5px solid ${V.accent}`:`1.5px solid ${V.border}`};background:${isCustom?`${V.accent}18`:'rgba(255,255,255,0.02)'};color:${isCustom?V.accent:V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;white-space:nowrap">Custom</button>
+          ${durs.map(d => `<button class="dur-pill" data-dur="${d}" style="padding:7px 16px;border-radius:20px;border:${FS.dur===d&&!FS.showCustom?`1.5px solid ${V.teal}`:`1.5px solid ${V.border}`};background:${FS.dur===d&&!FS.showCustom?tint(V.teal,9):V.ov1};color:${FS.dur===d&&!FS.showCustom?V.teal:V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;white-space:nowrap">${d}m</button>`).join('')}
+          <button id="custom-dur-btn" style="padding:7px 16px;border-radius:20px;border:${isCustom?`1.5px solid ${V.accent}`:`1.5px solid ${V.border}`};background:${isCustom?tint(V.accent,9):V.ov1};color:${isCustom?V.accent:V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;white-space:nowrap">Custom</button>
         </div>
         ${FS.showCustom ? `
           <div style="display:flex;gap:8px;align-items:center;animation:fadeIn 0.2s ease">
@@ -184,7 +184,7 @@ function focusRoomHTML() {
                 style="width:56px;background:transparent;border:none;color:${V.text};font-size:14px;font-family:${V.mono};text-align:center;padding:10px 0">
               <span style="font-size:10px;color:${V.textD};font-family:${V.mono}">min</span>
             </div>
-            <button id="custom-dur-set" style="background:${V.accent};border:none;border-radius:10px;padding:10px 18px;color:${V.bg};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:600">Set</button>
+            <button id="custom-dur-set" style="background:${V.accent};border:none;border-radius:10px;padding:10px 18px;color:${V.onAccent};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:600">Set</button>
           </div>` : ''}
       </div>` : `
       <div id="session-header" style="width:100%;max-width:320px;min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px">
@@ -204,7 +204,7 @@ function focusRoomHTML() {
     ${statsHTML()}
     ${recentLogHTML()}
 
-    <div id="soundscape-player" style="width:100%;padding:16px 20px;border-radius:16px;text-align:center;background:rgba(194,172,135,0.03);border:1px solid rgba(194,172,135,0.06)">
+    <div id="soundscape-player" style="width:100%;padding:16px 20px;border-radius:16px;text-align:center;background:${tint(V.teal,3)};border:1px solid ${tint(V.teal,6)}">
       ${soundscapeInnerHTML()}
     </div>
   </div>`;

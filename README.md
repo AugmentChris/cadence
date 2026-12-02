@@ -30,6 +30,7 @@ Pomodoro timers assume every task is a 25-minute block. Real routines aren't: la
 - **Focus Room** — a single-session timer with a custom duration, an optional intention, a reflection prompt afterwards, and a streak counter plus a year-long heatmap built only from real session history.
 - **Ambient soundscapes** — rain, brown noise, and ocean waves **synthesized live with the Web Audio API**. No audio files, no streaming.
 - **Backup & restore** — export or import everything as JSON, so clearing the browser doesn't wipe your history.
+- **Light & dark themes** — follows your device setting automatically, or pick System / Dark / Light in Settings. Both palettes are built from shared CSS variables, so switching is instant.
 - **Settings & transparency** — mute the chime, toggle notifications, see exactly what's stored on the device, and clear it.
 
 ### Screenshots

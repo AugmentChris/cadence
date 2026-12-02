@@ -1,6 +1,7 @@
-import { V } from './tokens.js';
+import { V, tint } from './tokens.js';
 import { storedDataSummary, isChimeMuted, setChimeMuted, clearAllData } from './persistence.js';
 import { exportBackup, importBackup } from './backup.js';
+import { THEMES, loadThemePref, saveThemePref, applyTheme } from './theme.js';
 import { notifsSupported, notifsActive, notifsBlocked, enableNotifications, disableNotifications } from './notifications.js';
 
 function summaryLine() {
@@ -14,6 +15,15 @@ function summaryLine() {
 
 function sectionLabelHTML(label) {
   return `<div style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:${V.textD};font-family:${V.mono};font-weight:500">${label}</div>`;
+}
+
+const THEME_LABELS = { system: 'System', dark: 'Dark', light: 'Light' };
+
+function themeButtonsHTML(current) {
+  return THEMES.map(t => {
+    const on = t === current;
+    return `<button type="button" data-theme-opt="${t}" role="radio" aria-checked="${on}" style="flex:1;padding:7px 0;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;background:${on ? V.surfaceR : 'transparent'};color:${on ? V.text : V.textM};box-shadow:${on ? `0 0 0 1px ${V.borderH}` : 'none'}">${THEME_LABELS[t]}</button>`;
+  }).join('');
 }
 
 export function settingsPanelHTML() {
@@ -30,6 +40,10 @@ export function settingsPanelHTML() {
     <div style="height:1px;background:${V.border}"></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       ${sectionLabelHTML('Preferences')}
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:${V.text};font-family:${V.sans}">
+        <span id="theme-label">Appearance</span>
+        <div id="theme-picker" role="radiogroup" aria-labelledby="theme-label" style="display:flex;gap:2px;padding:2px;border-radius:10px;background:${V.ov2};border:1px solid ${V.border};width:210px">${themeButtonsHTML(loadThemePref())}</div>
+      </div>
       <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:12px;color:${V.text};font-family:${V.sans}">
         <span>Mute session-end chime</span>
         <input id="mute-toggle" type="checkbox" ${isChimeMuted() ? 'checked' : ''} style="width:16px;height:16px;accent-color:${V.accent};cursor:pointer">
@@ -52,11 +66,20 @@ export function settingsPanelHTML() {
       </div>
       <input id="import-file" type="file" accept="application/json" style="display:none">
       <div id="import-status" style="font-size:11px;font-family:${V.sans};display:none"></div>
-      <button id="clear-data-btn" style="padding:10px;border-radius:8px;border:1px solid ${V.red}55;background:transparent;color:${V.red};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:600">Clear All Data</button>
+      <button id="clear-data-btn" style="padding:10px;border-radius:8px;border:1px solid ${tint(V.red,33)};background:transparent;color:${V.red};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:600">Clear All Data</button>
     </div>`;
 }
 
 export function attachSettingsHandlers(panel) {
+  const picker = panel.querySelector('#theme-picker');
+  picker.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-theme-opt]');
+    if (!btn) return;
+    applyTheme(saveThemePref(btn.dataset.themeOpt));
+    picker.innerHTML = themeButtonsHTML(loadThemePref());
+    picker.querySelector('[aria-checked="true"]')?.focus();
+  });
+
   panel.querySelector('#mute-toggle').addEventListener('change', (e) => {
     setChimeMuted(e.target.checked);
   });

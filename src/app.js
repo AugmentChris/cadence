@@ -3,6 +3,10 @@ import { I } from './icons.js';
 import { renderChainContent } from './chain.js';
 import { renderFocusContent } from './focus.js';
 import { settingsPanelHTML, attachSettingsHandlers } from './settings.js';
+import { applyTheme, watchSystemTheme } from './theme.js';
+
+applyTheme();
+watchSystemTheme();
 
 let appTab = 'chain';
 
@@ -13,7 +17,7 @@ function tabBarHTML() {
   ];
   return `<div role="tablist" style="display:flex;gap:2px;background:${V.surface};border-radius:14px;padding:3px;border:1px solid ${V.border}">
     ${tabs.map(t => `<button data-tab="${t.id}" role="tab" aria-selected="${appTab===t.id}" style="flex:1;padding:12px 8px;border-radius:12px;border:none;cursor:pointer;
-      background:${appTab===t.id?'rgba(255,255,255,0.07)':'transparent'};
+      background:${appTab===t.id?V.ov4:'transparent'};
       color:${appTab===t.id?V.text:V.textM};
       font-size:13px;font-family:${V.sans};font-weight:500;transition:all 0.25s ease;
       display:flex;align-items:center;justify-content:center;gap:8px">
@@ -41,7 +45,7 @@ function mountApp() {
       <div class="anim-fade-up" style="width:100%;max-width:560px;padding-top:44px;margin-bottom:36px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
           <div style="display:flex;align-items:center;gap:14px;perspective:400px">
-            <div id="logo-icon" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,${V.accent},#7A6547);display:flex;align-items:center;justify-content:center;color:${V.bg};box-shadow:0 4px 24px ${V.accentG}">${I.hourglass}</div>
+            <div id="logo-icon" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,${V.accent},#7A6547);display:flex;align-items:center;justify-content:center;color:${V.onAccent};box-shadow:0 4px 24px ${V.accentG}">${I.hourglass}</div>
             <div>
               <h1 style="font-size:21px;font-weight:600;letter-spacing:-0.5px;color:${V.text};font-family:${V.sans};line-height:1.2">Cadence</h1>
               <div style="font-size:10px;color:${V.textD};font-family:${V.mono};letter-spacing:1.5px;text-transform:uppercase;margin-top:2px">time that adapts to the task</div>

@@ -1,4 +1,4 @@
-import { V, SC } from './tokens.js';
+import { V, SC, tint } from './tokens.js';
 import { I } from './icons.js';
 import { ROUTINES, PAGES } from './data.js';
 import { fmt, buildRT, escHtml, escAttr } from './utils.js';
@@ -61,7 +61,7 @@ function chainBrowseHTML() {
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${CS.userChains.map((c,i) => `
             <div style="display:flex;align-items:center;gap:2px">
-              <button data-ci="${i}" class="uc-select" style="padding:7px 16px;border-radius:20px;border:1.5px solid ${V.border};background:rgba(255,255,255,0.02);color:${V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;white-space:nowrap">${escHtml(c.name)}</button>
+              <button data-ci="${i}" class="uc-select" style="padding:7px 16px;border-radius:20px;border:1.5px solid ${V.border};background:${V.ov1};color:${V.textM};cursor:pointer;font-size:12px;font-family:${V.sans};font-weight:500;white-space:nowrap">${escHtml(c.name)}</button>
               <button data-ci="${i}" class="uc-edit" aria-label="Edit ${escAttr(c.name)}" style="background:none;border:none;color:${V.textD};cursor:pointer;padding:3px;display:flex">${I.edit}</button>
               <button data-ci="${i}" class="uc-del" aria-label="Delete ${escAttr(c.name)}" style="background:none;border:none;color:${V.textD};cursor:pointer;padding:3px;display:flex">${I.trash}</button>
             </div>`).join('')}
@@ -74,9 +74,9 @@ function chainBrowseHTML() {
     <div style="display:flex;justify-content:center;gap:6px;padding-top:4px">
       ${Array.from({length:PAGES}).map((_,i) => `
         <button class="page-dot" data-pg="${i}" aria-label="Go to routines page ${i+1}" style="width:${i===CS.page?20:6}px;height:6px;border-radius:3px;border:none;cursor:pointer;
-          background:${i===CS.page?V.accent:'rgba(255,255,255,0.08)'};transition:all 0.35s cubic-bezier(0.4,0,0.2,1)"></button>`).join('')}
+          background:${i===CS.page?V.accent:V.ov4};transition:all 0.35s cubic-bezier(0.4,0,0.2,1)"></button>`).join('')}
     </div>
-    <button id="build-chain-btn" style="width:100%;padding:14px 0;border-radius:12px;border:1px dashed ${V.accent}55;background:${V.accentM};color:${V.accent};cursor:pointer;font-size:13px;font-family:${V.sans};font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">
+    <button id="build-chain-btn" style="width:100%;padding:14px 0;border-radius:12px;border:1px dashed ${tint(V.accent,33)};background:${V.accentM};color:${V.accent};cursor:pointer;font-size:13px;font-family:${V.sans};font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">
       ${I.plus} Build Custom Chain
     </button>
   </div>`;
@@ -115,7 +115,7 @@ function chainEditorHTML() {
     <div style="background:${V.surface};border-radius:16px;padding:22px;border:1px solid ${V.border};display:flex;flex-direction:column;gap:16px">
       <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:${V.textD};font-family:${V.mono};font-weight:500">${isEdit ? 'Edit Chain' : 'Build Your Chain'}</div>
       <input id="chain-name-input" value="${escAttr(CS.editName)}" placeholder="Chain name (e.g. Morning Routine)"
-        style="background:rgba(255,255,255,0.03);border:1px solid ${V.border};border-radius:10px;padding:10px 14px;color:${V.text};font-size:14px;font-family:${V.sans};width:100%">
+        style="background:${V.ov2};border:1px solid ${V.border};border-radius:10px;padding:10px 14px;color:${V.text};font-size:14px;font-family:${V.sans};width:100%">
       <div id="stages-list" style="display:flex;flex-direction:column;gap:8px">
         ${editorStagesHTML()}
       </div>
@@ -123,8 +123,8 @@ function chainEditorHTML() {
         ${I.plus} Add Stage
       </button>
       <div id="buffer-toggle" role="switch" aria-checked="${CS.editBuffer}" aria-label="Smart Buffer" tabindex="0" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;
-        background:${CS.editBuffer?V.bufM:'rgba(255,255,255,0.02)'};
-        border:1px solid ${CS.editBuffer?'rgba(139,154,156,0.18)':V.border};transition:all 0.3s ease;cursor:pointer">
+        background:${CS.editBuffer?V.bufM:V.ov1};
+        border:1px solid ${CS.editBuffer?tint(V.buf,18):V.border};transition:all 0.3s ease;cursor:pointer">
         <div style="display:flex;align-items:center;gap:10px">
           <span style="display:flex;color:${CS.editBuffer?V.buf:V.textD}">${I.buffer}</span>
           <div>
@@ -132,8 +132,8 @@ function chainEditorHTML() {
             <div style="font-size:11px;color:${V.textD};font-family:${V.sans};margin-top:2px;line-height:1.4">Adds 5-minute breathing room between stages</div>
           </div>
         </div>
-        <div style="width:42px;height:24px;border-radius:12px;padding:2px;background:${CS.editBuffer?V.buf:'rgba(255,255,255,0.1)'};transition:background 0.3s ease;flex-shrink:0;margin-left:12px">
-          <div style="width:20px;height:20px;border-radius:10px;background:${CS.editBuffer?'#fff':'rgba(255,255,255,0.3)'};
+        <div style="width:42px;height:24px;border-radius:12px;padding:2px;background:${CS.editBuffer?V.buf:V.ov5};transition:background 0.3s ease;flex-shrink:0;margin-left:12px">
+          <div style="width:20px;height:20px;border-radius:10px;background:${CS.editBuffer?'#fff':V.ov6};
             transform:${CS.editBuffer?'translateX(18px)':'translateX(0)'};
             transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
             box-shadow:${CS.editBuffer?'0 2px 8px rgba(0,0,0,0.3)':'none'}"></div>
@@ -142,7 +142,7 @@ function chainEditorHTML() {
       ${showTotal ? `<div style="font-size:11px;color:${V.textD};font-family:${V.mono};text-align:center;padding:4px 0">
         ${(() => { const v=CS.editStages.filter(s=>s.label.trim()&&s.minutes>0); const b=v.reduce((a,s)=>a+s.minutes,0); const bf=(v.length-1)*5; return `Total: ${b+bf} min (${b}m + ${bf}m buffer)`; })()}
       </div>` : ''}
-      <button id="save-chain-btn" style="width:100%;padding:11px 0;border-radius:10px;border:none;background:${V.accent};color:${V.bg};cursor:pointer;font-size:13px;font-family:${V.sans};font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">
+      <button id="save-chain-btn" style="width:100%;padding:11px 0;border-radius:10px;border:none;background:${V.accent};color:${V.onAccent};cursor:pointer;font-size:13px;font-family:${V.sans};font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">
         ${I.save} ${isEdit ? 'Update Chain' : 'Save Chain'}
       </button>
       <div id="chain-editor-error" role="alert" style="display:none;font-size:11px;color:${V.red};font-family:${V.sans};text-align:center">
@@ -157,14 +157,14 @@ function editorStagesHTML() {
     <div style="display:flex;gap:8px;align-items:center">
       <div style="width:22px;height:22px;border-radius:6px;flex-shrink:0;background:${SC[i%SC.length]};display:flex;align-items:center;justify-content:center;font-size:10px;color:#000;font-weight:700;font-family:${V.mono}">${i+1}</div>
       <input class="stage-label" data-si="${i}" value="${escAttr(s.label)}" placeholder="Stage name"
-        style="flex:1;background:rgba(255,255,255,0.03);border:1px solid ${V.border};border-radius:8px;padding:9px 12px;color:${V.text};font-size:13px;font-family:${V.sans}">
+        style="flex:1;background:${V.ov2};border:1px solid ${V.border};border-radius:8px;padding:9px 12px;color:${V.text};font-size:13px;font-family:${V.sans}">
       ${minuteDialHTML(s.minutes, i)}
       ${CS.editStages.length > 1 ? `<button class="rm-stage" data-si="${i}" aria-label="Remove stage ${i+1}" style="background:none;border:none;color:${V.red};cursor:pointer;padding:4px;display:flex;opacity:0.7">${I.x}</button>` : ''}
     </div>`).join('');
 }
 
 function minuteDialHTML(value, si) {
-  return `<div style="display:flex;align-items:center;background:rgba(255,255,255,0.03);border:1px solid ${V.border};border-radius:10px;padding:0 4px;height:38px">
+  return `<div style="display:flex;align-items:center;background:${V.ov2};border:1px solid ${V.border};border-radius:10px;padding:0 4px;height:38px">
     <input type="text" inputmode="numeric" pattern="[0-9]*" value="${value}" data-si="${si}" class="min-input"
       style="width:32px;background:transparent;border:none;color:${V.text};font-size:13px;font-family:${V.mono};text-align:center;padding:0">
     <span style="font-size:9px;color:${V.textD};font-family:${V.mono};margin-right:6px">min</span>
@@ -241,7 +241,7 @@ function chainTimerViewHTML() {
     ${CS.activeChain ? `
       <div style="display:flex;align-items:center;gap:8px">
         <div style="font-size:14px;color:${V.text};font-family:${V.sans};font-weight:600">${escHtml(CS.activeChain.name)}</div>
-        ${CS.activeChain.buffer ? `<div style="display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;background:${V.bufM};border:1px solid rgba(139,154,156,0.12)">
+        ${CS.activeChain.buffer ? `<div style="display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;background:${V.bufM};border:1px solid ${tint(V.buf,12)}">
           <span style="display:flex;color:${V.buf};transform:scale(0.75)">${I.buffer}</span>
           <span style="font-size:10px;color:${V.buf};font-family:${V.mono};font-weight:500">Buffer</span>
         </div>` : ''}
@@ -254,7 +254,7 @@ function chainTimerViewHTML() {
       <div id="ct-buttons" style="display:flex;gap:14px;align-items:center">
         ${chainTimerBtnsHTML()}
       </div>
-      <div id="ct-buf-banner" style="display:${bufBannerDisplay};align-items:center;gap:10px;padding:10px 18px;border-radius:12px;background:${V.bufM};border:1px solid rgba(139,154,156,0.15)">
+      <div id="ct-buf-banner" style="display:${bufBannerDisplay};align-items:center;gap:10px;padding:10px 18px;border-radius:12px;background:${V.bufM};border:1px solid ${tint(V.buf,15)}">
         <span style="display:flex;color:${V.buf}">${I.buffer}</span>
         <div style="flex:1">
           <div style="font-size:12px;color:${V.buf};font-family:${V.sans};font-weight:600">Wrap-up time</div>
@@ -302,7 +302,7 @@ function goPage(p) {
     attachRoutineCardEvents();
     document.querySelectorAll('.page-dot').forEach((d,i) => {
       d.style.width = i === CS.page ? '20px' : '6px';
-      d.style.background = i === CS.page ? V.accent : 'rgba(255,255,255,0.08)';
+      d.style.background = i === CS.page ? V.accent : V.ov4;
       d.dataset.pg = i;
     });
     grid.style.opacity = '1';

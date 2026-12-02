@@ -1,15 +1,67 @@
+/* ── Theme palettes ──
+   Dark is the default. Light applies when the OS prefers light (unless the
+   user picked Dark in Settings) or when the user explicitly picks Light.
+   Every token must be defined in both palettes — test/theme.test.js checks. */
+:root {
+  color-scheme: dark;
+  --c-bg: #16140F; --c-surface: #211D16; --c-surface-r: #282319;
+  --c-border: rgba(234,225,207,0.06); --c-border-h: rgba(234,225,207,0.12);
+  --c-text: #EAE1CF; --c-text-m: rgba(234,225,207,0.45); --c-text-d: rgba(234,225,207,0.22);
+  --c-accent: #9CAF88; --c-accent-m: rgba(156,175,136,0.13); --c-accent-g: rgba(156,175,136,0.25);
+  --c-teal: #C2AC87; --c-teal-m: rgba(194,172,135,0.10);
+  --c-red: #C1614A; --c-green: #8FBF7A;
+  --c-buf: #8B9A9C; --c-buf-m: rgba(139,154,156,0.10);
+  --c-on-accent: #16140F;
+  --c-ov-1: rgba(255,255,255,0.02); --c-ov-2: rgba(255,255,255,0.03); --c-ov-3: rgba(255,255,255,0.05);
+  --c-ov-4: rgba(255,255,255,0.08); --c-ov-5: rgba(255,255,255,0.1); --c-ov-6: rgba(255,255,255,0.3);
+  --c-scrollbar: rgba(255,255,255,0.08);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --c-bg: #F5F0E6; --c-surface: #FFFCF6; --c-surface-r: #EEE7D9;
+    --c-border: rgba(42,36,26,0.10); --c-border-h: rgba(42,36,26,0.18);
+    --c-text: #2A241A; --c-text-m: rgba(42,36,26,0.68); --c-text-d: rgba(42,36,26,0.50);
+    --c-accent: #5C7548; --c-accent-m: rgba(92,117,72,0.12); --c-accent-g: rgba(92,117,72,0.28);
+    --c-teal: #85673C; --c-teal-m: rgba(133,103,60,0.10);
+    --c-red: #A8452E; --c-green: #4A7F36;
+    --c-buf: #5A6C6E; --c-buf-m: rgba(90,108,110,0.10);
+    --c-on-accent: #FFFCF6;
+    --c-ov-1: rgba(42,36,26,0.025); --c-ov-2: rgba(42,36,26,0.04); --c-ov-3: rgba(42,36,26,0.07);
+    --c-ov-4: rgba(42,36,26,0.12); --c-ov-5: rgba(42,36,26,0.16); --c-ov-6: rgba(255,255,255,0.9);
+    --c-scrollbar: rgba(42,36,26,0.18);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-bg: #F5F0E6; --c-surface: #FFFCF6; --c-surface-r: #EEE7D9;
+  --c-border: rgba(42,36,26,0.10); --c-border-h: rgba(42,36,26,0.18);
+  --c-text: #2A241A; --c-text-m: rgba(42,36,26,0.68); --c-text-d: rgba(42,36,26,0.50);
+  --c-accent: #5C7548; --c-accent-m: rgba(92,117,72,0.12); --c-accent-g: rgba(92,117,72,0.28);
+  --c-teal: #85673C; --c-teal-m: rgba(133,103,60,0.10);
+  --c-red: #A8452E; --c-green: #4A7F36;
+  --c-buf: #5A6C6E; --c-buf-m: rgba(90,108,110,0.10);
+  --c-on-accent: #FFFCF6;
+  --c-ov-1: rgba(42,36,26,0.025); --c-ov-2: rgba(42,36,26,0.04); --c-ov-3: rgba(42,36,26,0.07);
+  --c-ov-4: rgba(42,36,26,0.12); --c-ov-5: rgba(42,36,26,0.16); --c-ov-6: rgba(255,255,255,0.9);
+  --c-scrollbar: rgba(42,36,26,0.18);
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #16140F;
-  color: #EAE1CF;
+  background: var(--c-bg);
+  color: var(--c-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
   font-family: 'Sora', sans-serif;
   min-height: 100vh;
 }
 
-::selection { background: rgba(156,175,136,0.13); color: #9CAF88; }
+::selection { background: var(--c-accent-m); color: var(--c-accent); }
 
-input::placeholder { color: rgba(232,230,227,0.22); }
+input::placeholder { color: var(--c-text-d); }
 
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -18,13 +70,13 @@ input[type="number"] { -moz-appearance: textfield; }
 button:hover { filter: brightness(1.1); }
 button:active { transform: scale(0.97); }
 
-:focus-visible { outline: 2px solid #9CAF88; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
 img { -webkit-user-drag: none; user-select: none; }
 
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: var(--c-scrollbar); border-radius: 2px; }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
@@ -53,8 +105,8 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 
 @keyframes logoPulseGlow {
-  0%, 100% { box-shadow: 0 4px 24px rgba(156,175,136,0.25); }
-  50% { box-shadow: 0 0 28px 10px rgba(156,175,136,0.85); }
+  0%, 100% { box-shadow: 0 4px 24px var(--c-accent-g); }
+  50% { box-shadow: 0 0 28px 10px color-mix(in srgb, var(--c-accent) 85%, transparent); }
 }
 
 #logo-icon.anim-timer-start {
